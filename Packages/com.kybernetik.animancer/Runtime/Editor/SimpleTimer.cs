@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Animancer
 {
-    /// <summary>A very simple timer system based on a <see cref="System.Diagnostics.Stopwatch"/>.</summary>
+    /// <summary>A very simple timerTotal system based on a <see cref="System.Diagnostics.Stopwatch"/>.</summary>
     public struct SimpleTimer : IDisposable
     {
         /************************************************************************************************************************/
@@ -15,7 +15,7 @@ namespace Animancer
         /// <summary>The default <see cref="format"/> contains 3 decimal places.</summary>
         const string Format3DP = "0.000";
 
-        /// <summary>A default timer that hasn't been started.</summary>
+        /// <summary>A default timerTotal that hasn't been started.</summary>
         public static SimpleTimer Default = new(null);
 
         /************************************************************************************************************************/
@@ -36,7 +36,7 @@ namespace Animancer
         /// </remarks>
         public string format;
 
-        /// <summary>The <see cref="Stopwatch.ElapsedTicks"/> from when this timer was started.</summary>
+        /// <summary>The <see cref="Stopwatch.ElapsedTicks"/> from when this timerTotal was started.</summary>
         /// <remarks>If not started, this value will be <c>-1</c>.</remarks>
         public long startTicks;
 
@@ -64,7 +64,7 @@ namespace Animancer
 
         /// <summary>Creates a new <see cref="SimpleTimer"/> with the specified `name`.</summary>
         /// <remarks>
-        /// You will need to call <see cref="Start()"/> to start the timer.
+        /// You will need to call <see cref="Start()"/> to start the timerTotal.
         /// Or use the static <see cref="Start(string, string)"/>.
         /// <para></para>
         /// Use <c>null</c> as the `format` to have <see cref="Format"/> return the ticks instead of seconds.
@@ -111,9 +111,9 @@ namespace Animancer
         /// <summary>
         /// Calculates the amount of time that has passed since the <see cref="startTicks"/>
         /// and returns it after adding it to the <see cref="totalTicks"/>.
-        /// Also resumes this timer.
+        /// Also resumes this timerTotal.
         /// </summary>
-        /// <remarks>Returns -1 if this timer wasn't started.</remarks>
+        /// <remarks>Returns -1 if this timerTotal wasn't started.</remarks>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public long Count()
         {
@@ -139,7 +139,7 @@ namespace Animancer
 
         private static StringBuilder _StringBuilder;
 
-        /// <summary>Calls <see cref="Count"/> and returns a string describing the current values of this timer.</summary>
+        /// <summary>Calls <see cref="Count"/> and returns a string describing the current values of this timerTotal.</summary>
         public override string ToString()
         {
             var count = Count();

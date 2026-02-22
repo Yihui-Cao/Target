@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 public class Bomb : MonoBehaviour
@@ -11,6 +12,11 @@ public class Bomb : MonoBehaviour
     Vector3 wind;
     [SerializeField]
     Transform Graphic;
+    public List<ParticleSystem> ps;
+    public List<ParticleSystem> psBursts;
+    public List<SpriteRenderer> Graphics;
+    [Header("Do Not Configure")]
+    public bool enabledBoost;
 
     // force = ma, kg*m/s2
     // m -> displacament
@@ -26,12 +32,48 @@ public class Bomb : MonoBehaviour
         transform.rotation = Quaternion.identity;
         StartingPosition = TargetPosition = transform.position;
         StartingRotation = TargetRotation = transform.rotation;
+        switch(_DataManager.Instance.CurrentBomb)
+        {
+            case 0:
+                ps[0].Play();
+                Graphics[0].enabled = true;
+                break;
+        }
+        _SceneManager.Instance.bombCount += 1;
 
-        gameObject.SetActive(true);
+        enabled = true;
+        enabledBoost = true;
     }
     public void Deactive()
     {
-        gameObject.SetActive(false);
+        GameStartInit();
+
+        switch(_DataManager.Instance.CurrentBomb)
+        {
+            case 0:
+                float scales = _DataManager.Instance.BombRange + _DataManager.Instance.BombRangeAdd;
+                psBursts[0].transform.localScale = new Vector3(scales ,scales, scales);
+                psBursts[0].Play();
+                break;
+        }
+
+        _SceneManager.Instance.bombCount -= 1;
+    }
+    public void GameStartInit()
+    {
+        enabled = false;
+        if (enabledBoost)
+            StartCoroutine(EnabledBoost());
+        
+        foreach(ParticleSystem pss in ps)
+            pss.Stop();
+        foreach(SpriteRenderer sr in Graphics)
+            sr.enabled = false;
+    }
+    IEnumerator EnabledBoost()
+    {
+        yield return new WaitForSeconds(5);// Wait for burst, VFX end
+        enabledBoost = false;
     }
 
     Vector3 StartingPosition, TargetPosition;
@@ -64,7 +106,7 @@ public class Bomb : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        if (!gameObject.activeSelf) return;
+        if (!enabled) return;
 
         switch (other.tag)
         {

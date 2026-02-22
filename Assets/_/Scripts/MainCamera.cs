@@ -10,7 +10,7 @@ public class MainCamera : MonoBehaviour
     public float CursorTrackSpeed = 0.5f;
     public AnimancerComponent CursorUI_ac;
     public AnimationClip CursorUI_Shoot;
-    public Transform CursorUI, ThrowPivot, ThrowPoint;
+    public Transform CursorUI, ThrowPivot, ThrowPoint, Player;
     [Header("Do Not Configure")]
     public Vector3 CursorPosWorld;
     public Vector3 CursorPosScreen;
@@ -31,7 +31,6 @@ public class MainCamera : MonoBehaviour
     {
         
     }
-    public float tempGap = 1;
     float record = 0;
     // Update is called once per frame
     void Update()
@@ -57,6 +56,7 @@ public class MainCamera : MonoBehaviour
             CursorUI.position = Vector3.Lerp(CursorUI.position, CursorPosScreen, CursorTrackSpeed);
         }
 
+        if (_SceneManager.Instance.canScroll)
         {// Control Angle, Legacy
             float scroll = Input.mouseScrollDelta.y;
 
@@ -94,9 +94,9 @@ public class MainCamera : MonoBehaviour
         }
 
         {// shoot bomb
-            if (_SceneManager.Instance.InGame && bombResult != null)
+            if (_SceneManager.Instance.CurrentState == CurrentState.InGame && bombResult != null)
             {
-                if (Time.time - record >= tempGap)
+                if (Time.time - record >= _SceneManager.Instance.GetAttackGap())
                 {
                     if (!bombResult.result)
                         Debug.Log("cannot reach");

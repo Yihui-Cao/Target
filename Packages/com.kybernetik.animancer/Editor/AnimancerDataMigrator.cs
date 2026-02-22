@@ -156,7 +156,7 @@ namespace Animancer.Editor
                 Debug.Log("Data Migration Started");
 
                 var modifiedFileCount = 0;
-                var timer = SimpleTimer.Start();
+                var timerTotal = SimpleTimer.Start();
 
                 for (int i = 0; i < files.Count; i++)
                 {
@@ -171,7 +171,7 @@ namespace Animancer.Editor
 
                 Debug.Log(
                     $"Data Migration Complete." +
-                    $" Modified {modifiedFileCount} files in {timer}." +
+                    $" Modified {modifiedFileCount} files in {timerTotal}." +
                     $" Please check the modified files and report any issues to" +
                     $" {Strings.DocsURLs.DeveloperEmail}");
 
