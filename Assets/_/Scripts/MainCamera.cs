@@ -103,6 +103,11 @@ public class MainCamera : MonoBehaviour
                     else
                     {
                         _SceneManager.Instance.Shoot(bombResult);
+
+                        {// Art
+                            Instance.CursorUI_ac.Stop();
+                            Instance.CursorUI_ac.Play(Instance.CursorUI_Shoot);
+                        }
                     }
                     record = Time.time;
                 }
@@ -163,7 +168,8 @@ public class MainCamera : MonoBehaviour
         Vector3 acceleration = new Vector3(ax, ay, 0);
 
         gameObject.SetActive(true);
-        return new BombResult(true, velocity, acceleration, spawnPoint, gravity, wind);
+        return new BombResult(true, velocity, acceleration, spawnPoint, gravity, wind, _SceneManager.Instance.GetDamage(),
+            _SceneManager.Instance.GetBombRange());
     }
     public void ControlPredictLine(BombResult bombResult)
     {
@@ -227,8 +233,11 @@ public class BombResult
     public Vector3 spawnPoint;
     public Vector3 gravity;
     public Vector3 wind;
+    public long Damage;
+    public float Radius;
     public BombResult(bool result = false, Vector3 velocity_init = new Vector3(), Vector3 acceleration = new Vector3(),
-        Vector3 spawnPoint = new Vector3(), Vector3 gravity = new Vector3(), Vector3 wind = new Vector3())
+        Vector3 spawnPoint = new Vector3(), Vector3 gravity = new Vector3(), Vector3 wind = new Vector3(), long Damage = 0,
+        float Radius = 0)
     {
         this.result = result;
         this.velocity_init = velocity_init;
@@ -236,5 +245,15 @@ public class BombResult
         this.spawnPoint = spawnPoint;
         this.gravity = gravity;
         this.wind = wind;
+        this.Damage = Damage;
+        this.Radius = Radius;
+        if (result && Damage == 0)
+        {
+            Debug.LogError("Damage Should Not Be 0");
+        }
+        if (result && Radius == 0f)
+        {
+            Debug.LogError("Radius Should Not Be 0");
+        }
     }
 }

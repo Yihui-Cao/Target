@@ -6,8 +6,8 @@ public class Bomb : MonoBehaviour
 {
     [Range(0.01f, 9999)]
     public float mass = 1; // kg
-    Vector3 acceleration; // m/s2
-    Vector3 velocity; // delta_displacement / delta_time
+    public Vector3 acceleration; // m/s2
+    public Vector3 velocity; // delta_displacement / delta_time
     Vector3 gravity;
     Vector3 wind;
     [SerializeField]
@@ -17,6 +17,8 @@ public class Bomb : MonoBehaviour
     public List<SpriteRenderer> Graphics;
     [Header("Do Not Configure")]
     public bool enabledBoost;
+    public long Damage;
+    public float Radius;
 
     // force = ma, kg*m/s2
     // m -> displacament
@@ -40,9 +42,12 @@ public class Bomb : MonoBehaviour
                 break;
         }
         _SceneManager.Instance.bombCount += 1;
+        Damage = bombResult.Damage;
+        Radius = bombResult.Radius;
 
         enabled = true;
         enabledBoost = true;
+        ExitedDoubleSplits = false;
     }
     public void Deactive()
     {
@@ -51,7 +56,7 @@ public class Bomb : MonoBehaviour
         switch(_DataManager.Instance.CurrentBomb)
         {
             case 0:
-                float scales = _DataManager.Instance.BombRange + _DataManager.Instance.BombRangeAdd;
+                float scales = Radius;
                 psBursts[0].transform.localScale = new Vector3(scales ,scales, scales);
                 psBursts[0].Play();
                 break;
@@ -117,16 +122,26 @@ public class Bomb : MonoBehaviour
                 break;
         }
     }
+    public bool ExitedDoubleSplits;
+    void OnTriggerExit(Collider other)
+    {
+        switch (other.tag)
+        {
+            case "DoubleSplits":
+                _EventManager.Instance.OnDoubleSplits(this);
+                break;
+        }
+    }
     public void Burst(Vector3 BurstPoint)
     {
-        Collider[] temp = Physics.OverlapSphere(BurstPoint, _SceneManager.Instance.GetBombRange());
+        Collider[] temp = Physics.OverlapSphere(BurstPoint, Radius);
         List<Collider> colliders = new List<Collider>(temp);
         
         foreach(var collider in colliders)
         {
             if (collider.gameObject.CompareTag("Enemy"))
             {
-                _EventManager.Instance.HitEnemy(collider.GetComponent<Enemy>());
+                _EventManager.Instance.HitEnemy(collider.GetComponent<Enemy>(), this);
             }
         }
     }

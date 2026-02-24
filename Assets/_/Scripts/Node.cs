@@ -18,6 +18,8 @@ public enum NodeTitle
     SoulMaker,
     AkumaFresh,
 
+    DoubleSplits,
+
     GoldMaker,
     GoldMakerChance,
     GoldMakerFrequence,
@@ -73,16 +75,24 @@ public class Node : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             case NodeTitle.AkumaFresh:
                 break;
 
+            case NodeTitle.DoubleSplits:
+                _DataManager.Instance.DoubleSplits = true;
+                break;
             case NodeTitle.GoldMaker:
                 break;
             case NodeTitle.GoldMakerChance:
                 break;
             case NodeTitle.GoldMakerFrequence:
                 break;
+                
         }
 
         _SceneManager.Instance.UpdateNodesDisplays();
         _SceneManager.Instance.info.GetComponent<CanvasGroup>().alpha = 0;
+
+        
+        MainCamera.Instance.CursorUI_ac.Stop();
+        MainCamera.Instance.CursorUI_ac.Play(MainCamera.Instance.CursorUI_Shoot);  
     }
     public void UpdateLockState()
     {
@@ -168,6 +178,12 @@ public class Node : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             case NodeTitle.SoulMaker:
                 break;
             case NodeTitle.AkumaFresh:
+                break;
+
+            case NodeTitle.DoubleSplits:
+                _SceneManager.Instance.text_title.text = "Double Splits";
+                _SceneManager.Instance.text_des.text = "Boomerang splits when it enters screen.";
+                _SceneManager.Instance.text_value.text = "+2, 10% damage & 70% radius per split";
                 break;
 
             case NodeTitle.GoldMaker:

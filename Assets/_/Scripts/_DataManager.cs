@@ -11,6 +11,9 @@ public class _DataManager: MonoBehaviour
     [Range(1, 3)]
     public int WorldSpeed;
     [Header("In-Game Data")]
+    public bool DoubleSplits;
+    public float SplitPercentage = 0.1f;
+    public float SplitPercentageRange = 0.2f;
     public int CurrentBomb;
     public long Damage = 1;
     public int DamageAdd;

@@ -25,9 +25,9 @@ public class _EventManager : MonoBehaviour
             }
         }
     }
-    public void HitEnemy(Enemy enemy)
+    public void HitEnemy(Enemy enemy, Bomb bomb)
     {
-        enemy.GotHit(_SceneManager.Instance.GetDamage());
+        enemy.GotHit(bomb.Damage);
     }
     public void EnemyDeath(Enemy enemy)
     {
@@ -42,5 +42,41 @@ public class _EventManager : MonoBehaviour
     }
     public void OnInGame_End()
     {
+    }
+    public void OnDoubleSplits(Bomb bomb)
+    {
+        if (!_DataManager.Instance.DoubleSplits) return;
+
+        if (bomb.ExitedDoubleSplits == false)
+        {
+            bomb.ExitedDoubleSplits = true;
+        }
+        else
+        {
+            DoubleSplits(bomb);
+        }
+    }
+    void DoubleSplits(Bomb bomb)
+    {
+        long tempD = _SceneManager.Instance.GetDamage() * _DataManager.Instance.SplitPercentage < 1? 1:
+            (long)(_SceneManager.Instance.GetDamage() * _DataManager.Instance.SplitPercentage);
+        float tempR = _SceneManager.Instance.GetBombRange() * _DataManager.Instance.SplitPercentageRange;
+
+        {// Shoots
+           BombResult temp = new BombResult(true, 
+                Quaternion.Euler(0f, 0f, _SceneManager.Instance.DoubleSplitsAngle)  * bomb.velocity, 
+                bomb.acceleration, 
+                bomb.transform.position, _DataManager.Instance.Gravity, _DataManager.Instance.Wind,
+                tempD, tempR);
+            _SceneManager.Instance.Shoot(temp);
+
+            BombResult temp2 = new BombResult(true, 
+                Quaternion.Euler(0f, 0f, -_SceneManager.Instance.DoubleSplitsAngle)  * bomb.velocity, 
+                bomb.acceleration, 
+                bomb.transform.position, _DataManager.Instance.Gravity, _DataManager.Instance.Wind,
+                tempD, tempR);
+            _SceneManager.Instance.Shoot(temp2); 
+        }
+        
     }
 }

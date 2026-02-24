@@ -29,6 +29,8 @@ public class _SceneManager : MonoBehaviour
     public Material PredictLine_White, PredictLine_Red;
     public LineRenderer PredictLine;
     [Header("Bomb")]
+    [Range(5f, 90f)]
+    public float DoubleSplitsAngle = 20;
     public Bomb BombPrefab;
     public Transform BombPool;
     public List<BombDef> BombDefBook;
@@ -92,7 +94,7 @@ public class _SceneManager : MonoBehaviour
     {
         return _DataManager.Instance.BombRange * (1 + _DataManager.Instance.BombRangeAdd);
     }
-    public float GetDamage()
+    public long GetDamage()
     {
         return _DataManager.Instance.Damage + _DataManager.Instance.DamageAdd;
     }
@@ -122,6 +124,9 @@ public class _SceneManager : MonoBehaviour
     public void Continue()
     {
         ChangeState(CurrentState.InGame);
+        
+        MainCamera.Instance.CursorUI_ac.Stop();
+        MainCamera.Instance.CursorUI_ac.Play(MainCamera.Instance.CursorUI_Shoot);  
     }
     public void SaveGame()
     {
@@ -333,11 +338,6 @@ public class _SceneManager : MonoBehaviour
 
         temp.transform.parent = BombPool;
         temp.Init(bombResult);
-
-        {// Art
-            MainCamera.Instance.CursorUI_ac.Stop();
-            MainCamera.Instance.CursorUI_ac.Play(MainCamera.Instance.CursorUI_Shoot);
-        }
     }
     public void EnableShield() => Shield.SetActive(true);
     public void DisableShield() => Shield.SetActive(false);
